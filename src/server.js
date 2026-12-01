@@ -1,9 +1,15 @@
-require('dotenv').config();
+const path = require('path');
+
+require('dotenv').config({
+    path: path.resolve(__dirname, '../.env')
+});
 
 const express = require('express');
 const app = express();
 
 const veiculosRoutes = require('./routes/veiculos.routes');
+const usuariosRoutes = require('./routes/usuarios.routes');
+const UsuariosController = require('./controllers/usuarios.controller');
 
 app.use(express.json());
 
@@ -16,6 +22,8 @@ app.get('/', (req, res) => {
 
 // Rotas de veículos
 app.use('/veiculos', veiculosRoutes);
+app.use('/usuarios', usuariosRoutes);
+app.post('/login', UsuariosController.authUser);
 
 // Rota para verificar a conexão com o banco
 const db = require('./config/database');
